@@ -1,30 +1,30 @@
-const projects = [
+const focusAreas = [
   {
     number: '01',
-    name: 'Goodkind',
-    type: 'Brand identity · E-commerce',
-    description: 'A warmer, more human way to shop for everyday essentials.',
+    name: 'Web Apps',
+    type: 'Web application development',
+    description: 'Building practical web applications with thoughtful, user-friendly interfaces.',
     theme: 'goodkind',
-    mark: 'goodkind',
-    tag: 'GOOD THINGS, MADE WELL',
+    mark: 'web apps',
+    tag: 'WEB APPLICATION DEVELOPMENT',
   },
   {
     number: '02',
-    name: 'Fieldnotes',
-    type: 'Product design · Mobile app',
-    description: 'A little space to slow down and notice more.',
+    name: 'Data Systems',
+    type: 'Database management',
+    description: 'Organizing, managing, and analyzing data to support useful decisions.',
     theme: 'fieldnotes',
-    mark: 'fieldnotes',
-    tag: 'TAKE NOTE OF TODAY',
+    mark: 'data systems',
+    tag: 'DATABASES & DATA ANALYSIS',
   },
   {
     number: '03',
-    name: 'Offscript',
-    type: 'Creative direction · Web design',
-    description: 'A new home for independent voices and fresh perspectives.',
+    name: 'Cybersecurity',
+    type: 'Security · Networking · Systems',
+    description: 'Developing knowledge across cybersecurity, networking, and system administration.',
     theme: 'offscript',
-    mark: 'offscript.',
-    tag: 'STORIES, WITHOUT A SCRIPT',
+    mark: 'secure systems',
+    tag: 'SECURITY & INFRASTRUCTURE',
   },
 ]
 
@@ -89,28 +89,33 @@ const certifications = [
     file: 'certificates/ruijie-rcna-routing-switching.pdf',
     verifyLabel: 'Certificate · 082270RCNA-Routing&Switching38354',
   },
+  {
+    name: 'Certified Network Specialist',
+    issuer: 'EnGenius',
+    date: 'October 2024',
+    file: 'certificates/engenius-certified-network-specialist.png',
+  },
 ]
 
 function ProjectCard({ project }) {
   return (
     <article className="project-card">
-      <a className={`project-art ${project.theme}`} href="mailto:hello@example.com" aria-label={`Ask about the ${project.name} project`}>
+      <div className={`project-art ${project.theme}`}>
         <div className="art-topline">
           <span>{project.tag}</span>
-          <span>© 2025</span>
+          <span>{project.number} / 03</span>
         </div>
         <span className="art-mark">{project.mark}</span>
         <span className="art-orbit orbit-one" />
         <span className="art-orbit orbit-two" />
-        <span className="art-bottomline">A concept project by Your Name</span>
-      </a>
+        <span className="art-bottomline">AREA OF FOCUS</span>
+      </div>
       <div className="project-info">
         <div>
           <p className="project-type">{project.number} / {project.type}</p>
           <h3>{project.name}</h3>
           <p className="project-description">{project.description}</p>
         </div>
-        <a className="round-link" href="mailto:hello@example.com" aria-label={`Ask about ${project.name}`}>↗</a>
       </div>
     </article>
   )
@@ -120,9 +125,9 @@ function App() {
   return (
     <>
       <header className="site-header">
-        <a className="wordmark" href="#home" aria-label="Your Name, home">yn<span>.</span></a>
+        <a className="wordmark" href="#home" aria-label="Edzhel Teodoro, home">et<span>.</span></a>
         <nav aria-label="Main navigation">
-          <a href="#work">Work</a>
+          <a href="#work">Focus</a>
           <a href="#certifications">Certifications</a>
           <a href="#about">About</a>
           <a className="nav-contact" href="#contact">Let&apos;s talk <span>↗</span></a>
@@ -131,10 +136,10 @@ function App() {
 
       <main>
         <section className="hero page-width" id="home">
-          <div className="eyebrow"><span className="status-dot" /> INDEPENDENT DESIGNER & DEVELOPER</div>
-          <h1>Making the<br />internet feel a<br /><span>little more human.</span></h1>
+          <div className="eyebrow"><span className="status-dot" /> INFORMATION TECHNOLOGY · WEB · CYBERSECURITY</div>
+          <h1>Building useful<br />things for a<br /><span>connected world.</span></h1>
           <div className="hero-bottom">
-            <p>I&apos;m Your Name — a designer and developer partnering with good people to make useful, thoughtful things for the web.</p>
+            <p>I&apos;m Edzhel M. Teodoro. My Information Technology background spans web application development, data management, cybersecurity, and system administration.</p>
             <a className="scroll-link" href="#work">SCROLL TO EXPLORE <span>↓</span></a>
           </div>
           <span className="hero-spark" aria-hidden="true">✳</span>
@@ -143,13 +148,13 @@ function App() {
         <section className="work-section page-width" id="work">
           <div className="section-heading">
             <div>
-              <p className="eyebrow">A FEW RECENT FAVORITES</p>
-              <h2>Selected work<span> (03)</span></h2>
+              <p className="eyebrow">INFORMATION TECHNOLOGY</p>
+              <h2>Areas of focus<span> (03)</span></h2>
             </div>
-            <p className="section-note">A mix of identities, digital products<br />and the details in between.</p>
+            <p className="section-note">Web applications, data systems,<br />and cybersecurity.</p>
           </div>
           <div className="project-grid">
-            {projects.map((project) => <ProjectCard key={project.number} project={project} />)}
+            {focusAreas.map((project) => <ProjectCard key={project.number} project={project} />)}
           </div>
         </section>
 
@@ -157,7 +162,7 @@ function App() {
           <div className="section-heading">
             <div>
               <p className="eyebrow">LEARNING, VERIFIED</p>
-              <h2>Certifications<span> (09)</span></h2>
+              <h2>Certifications<span> ({String(certifications.length).padStart(2, '0')})</span></h2>
             </div>
             <p className="section-note">A selection of certificates and<br />professional learning.</p>
           </div>
@@ -188,15 +193,14 @@ function App() {
 
         <section className="about-section" id="about">
           <div className="page-width about-inner">
-            <p className="eyebrow">A LITTLE ABOUT ME</p>
+            <p className="eyebrow">ABOUT EDZHEL</p>
             <div className="about-copy">
-              <h2>Curious by nature.<br /><span>Considered by design.</span></h2>
+              <h2>Technology with<br /><span>a thoughtful purpose.</span></h2>
               <div className="about-details">
-                <p>I&apos;m a multidisciplinary creative who loves turning complicated problems into clear, delightful experiences. I care about the big picture, sweat the small stuff, and believe the best work comes from making it together.</p>
+                <p>My education includes a Bachelor of Science in Information Technology at Southwestern University PHINMA. I&apos;m interested in building useful applications and understanding the systems and data behind them.</p>
                 <div className="about-meta">
-                  <p><span>BASED IN</span>Your City, Your Country</p>
-                  <p><span>GOOD AT</span>Creative direction, UI/UX, front-end</p>
-                  <p><span>IN MY DOWNTIME</span>Long walks, short stories, good coffee</p>
+                  <p><span>EDUCATION</span>BS Information Technology<br />Southwestern University PHINMA</p>
+                  <p><span>AREAS OF FOCUS</span>Web applications, databases,<br />cybersecurity, system administration</p>
                 </div>
               </div>
             </div>
@@ -204,20 +208,20 @@ function App() {
         </section>
 
         <section className="contact-section page-width" id="contact">
-          <p className="eyebrow"><span className="status-dot" /> OPEN TO SELECT PROJECTS</p>
-          <h2>Have a good one<br />in mind? <span>Let&apos;s make it.</span></h2>
-          <a className="contact-link" href="mailto:hello@example.com">hello@example.com <span>↗</span></a>
+          <p className="eyebrow"><span className="status-dot" /> GET IN TOUCH</p>
+          <h2>Have a project<br />or question? <span>Let&apos;s talk.</span></h2>
+          <a className="contact-link" href="https://github.com/Teodoro123s" target="_blank" rel="noreferrer">Connect on GitHub <span>↗</span></a>
           <div className="contact-bottom">
             <span>GOOD THINGS START WITH A HELLO.</span>
-            <a href="#home">BACK TO TOP ↑</a>
+            <a href="https://github.com/Teodoro123s" target="_blank" rel="noreferrer">GITHUB ↗</a>
           </div>
         </section>
       </main>
 
       <footer className="site-footer page-width">
-        <span>© {new Date().getFullYear()} Your Name</span>
-        <span>DESIGNED WITH CARE, BUILT FOR THE WEB.</span>
-        <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LINKEDIN ↗</a>
+        <span>© {new Date().getFullYear()} Edzhel M. Teodoro</span>
+        <span>INFORMATION TECHNOLOGY · CYBERSECURITY · WEB</span>
+        <a href="#home">BACK TO TOP ↑</a>
       </footer>
     </>
   )

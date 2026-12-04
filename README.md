@@ -1,4 +1,4 @@
-# Your Name — Portfolio
+# Edzhel M. Teodoro — Portfolio
 
 A lightweight portfolio template built with React and Vite. It is responsive, uses CSS-made project artwork (no image setup required), and deploys to GitHub Pages when you push to `main`.
 
