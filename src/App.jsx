@@ -92,6 +92,12 @@ const certifications = [
   },
 ]
 
+const socialProfiles = [
+  { name: 'Facebook', url: 'https://www.facebook.com/teodoro.teodoro.142271' },
+  { name: 'LinkedIn', url: 'https://www.linkedin.com/in/edzhel-teodoro' },
+  { name: 'Instagram', url: null },
+]
+
 function FocusCard({ area }) {
   return (
     <article className="focus-card" data-reveal>
@@ -324,6 +330,17 @@ function App() {
           <p className="eyebrow"><span className="status-dot" /> GET IN TOUCH</p>
           <h2>Have a project<br />or question? <span>Let&apos;s talk.</span></h2>
           <a className="contact-link" href="https://github.com/Teodoro123s" target="_blank" rel="noreferrer">Connect on GitHub <span>↗</span></a>
+          <nav className="social-links" aria-label="Social media profiles">
+            {socialProfiles.map((profile) => profile.url ? (
+              <a key={profile.name} href={profile.url} target="_blank" rel="noreferrer">
+                {profile.name} <span aria-hidden="true">↗</span>
+              </a>
+            ) : (
+              <span className="social-link-pending" key={profile.name}>
+                {profile.name} <small>COMING SOON</small>
+              </span>
+            ))}
+          </nav>
           <div className="contact-bottom">
             <span>GOOD THINGS START WITH A HELLO.</span>
             <a href="https://github.com/Teodoro123s" target="_blank" rel="noreferrer">GITHUB ↗</a>

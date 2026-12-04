@@ -16,6 +16,7 @@ Create a production build with `npm run build`, or preview it locally with `npm 
 - Update the name, introduction, and profile details in `src/App.jsx`.
 - Replace `public/images/profile-placeholder.svg` with a portrait image, then update the `profileImage` path and image alt text in `src/App.jsx` if you change the filename.
 - Edit the focus areas in `src/App.jsx`.
+- Update social profile URLs in the `socialProfiles` list in `src/App.jsx`; Instagram stays marked as coming soon until its URL is added.
 - Edit the `certifications` list in `src/App.jsx` and add or replace certificate PDFs in `public/certificates`.
 - Adjust colors, typography, and layout in `src/styles.css`.
 - Update the page title and description in `index.html`.
