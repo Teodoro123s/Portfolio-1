@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 const profileImage = `${import.meta.env.BASE_URL}images/profile-placeholder.svg`
 
@@ -105,6 +105,7 @@ function FocusCard({ area }) {
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const customCursorRef = useRef(null)
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
@@ -145,6 +146,57 @@ function App() {
     window.addEventListener('keydown', closeOnEscape)
     return () => window.removeEventListener('keydown', closeOnEscape)
   }, [menuOpen])
+
+  useEffect(() => {
+    const cursor = customCursorRef.current
+    if (!cursor || !window.matchMedia('(pointer: fine) and (hover: hover)').matches) return
+
+    const moveCursor = (event) => {
+      if (event.pointerType !== 'mouse') return
+      cursor.style.transform = `translate3d(${event.clientX}px, ${event.clientY}px, 0) translate(-50%, -50%)`
+      cursor.classList.add('is-visible')
+    }
+
+    const updateHoverState = (event) => {
+      if (event.pointerType !== 'mouse') return
+      const target = event.target
+      const isInteractive = target instanceof Element && target.closest('a, button, input, select, textarea, [role="button"]')
+      cursor.classList.toggle('is-hovering', Boolean(isInteractive))
+    }
+
+    const setClickState = (event) => {
+      if (event.pointerType === 'mouse') cursor.classList.add('is-clicking')
+    }
+
+    const clearClickState = (event) => {
+      if (event.pointerType === 'mouse') cursor.classList.remove('is-clicking')
+    }
+
+    const hideCursor = () => cursor.classList.remove('is-visible', 'is-hovering', 'is-clicking')
+    const hideForKeyboard = (event) => {
+      if (event.key === 'Tab') hideCursor()
+    }
+
+    document.documentElement.classList.add('has-custom-cursor')
+    document.addEventListener('pointermove', moveCursor, { passive: true })
+    document.addEventListener('pointerover', updateHoverState)
+    document.addEventListener('pointerdown', setClickState)
+    document.addEventListener('pointerup', clearClickState)
+    window.addEventListener('pointerleave', hideCursor)
+    window.addEventListener('blur', hideCursor)
+    window.addEventListener('keydown', hideForKeyboard)
+
+    return () => {
+      document.documentElement.classList.remove('has-custom-cursor')
+      document.removeEventListener('pointermove', moveCursor)
+      document.removeEventListener('pointerover', updateHoverState)
+      document.removeEventListener('pointerdown', setClickState)
+      document.removeEventListener('pointerup', clearClickState)
+      window.removeEventListener('pointerleave', hideCursor)
+      window.removeEventListener('blur', hideCursor)
+      window.removeEventListener('keydown', hideForKeyboard)
+    }
+  }, [])
 
   return (
     <>
@@ -270,6 +322,7 @@ function App() {
         <span>INFORMATION TECHNOLOGY · CYBERSECURITY · WEB</span>
         <a href="#home">BACK TO TOP ↑</a>
       </footer>
+      <span className="custom-cursor" aria-hidden="true" ref={customCursorRef} />
     </>
   )
 }

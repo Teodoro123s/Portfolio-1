@@ -20,7 +20,7 @@ Create a production build with `npm run build`, or preview it locally with `npm 
 - Adjust colors, typography, and layout in `src/styles.css`.
 - Update the page title and description in `index.html`.
 
-The mobile menu and scroll-reveal effects are keyboard-friendly and respect reduced-motion preferences. The site uses a Content Security Policy to limit scripts and resources; review it in `index.html` before adding third-party embeds or services.
+The custom cursor is enabled only for mouse input; touch users retain the native cursor behavior. The mobile menu and scroll-reveal effects are keyboard-friendly and respect reduced-motion preferences. The site uses a Content Security Policy to limit scripts and resources; review it in `index.html` before adding third-party embeds or services.
 
 ## Publish with GitHub Pages
 
