@@ -15,6 +15,7 @@ Create a production build with `npm run build`, or preview it locally with `npm 
 
 - Update the name, introduction, location, and contact email in `src/App.jsx`.
 - Change the project titles and descriptions in the `projects` list in `src/App.jsx`.
+- Edit the `certifications` list in `src/App.jsx` and add or replace certificate PDFs in `public/certificates`.
 - Adjust colors, typography, and layout in `src/styles.css`.
 - Update the page title and description in `index.html`.
 

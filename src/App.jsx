@@ -28,6 +28,69 @@ const projects = [
   },
 ]
 
+const certifications = [
+  {
+    name: 'Google Data Analytics',
+    issuer: 'Google · Coursera',
+    date: 'September 2026',
+    file: 'certificates/google-data-analytics.pdf',
+    verify: 'https://coursera.org/verify/professional-cert/8R1EP4OVAEGX',
+  },
+  {
+    name: 'Ethical Hacker',
+    issuer: 'Cisco Networking Academy',
+    date: 'July 2025',
+    file: 'certificates/ethical-hacker.pdf',
+  },
+  {
+    name: 'AI for Data Analysis',
+    issuer: 'Coursera',
+    date: 'September 2026',
+    file: 'certificates/ai-for-data-analysis.pdf',
+    verify: 'https://coursera.org/verify/9LWA2VJ3FCYI',
+  },
+  {
+    name: 'Data Responsibility',
+    issuer: 'Coursera',
+    date: 'July 2026',
+    file: 'certificates/data-responsibility.pdf',
+    verify: 'https://coursera.org/verify/963X9TNXWPUE',
+  },
+  {
+    name: 'Certified Associate in Cybersecurity',
+    issuer: 'Fortinet',
+    file: 'certificates/fortinet-certified-associate.pdf',
+    verify: 'https://training.fortinet.com/admin/tool/certificate/index.php',
+    verifyLabel: 'Verify · 8784298247ET',
+  },
+  {
+    name: 'Firebase Appreciation',
+    issuer: 'Firebase',
+    date: 'July 2025',
+    file: 'certificates/firebase-appreciation.pdf',
+  },
+  {
+    name: 'ISO/IEC 27001:2022 Information Security Associate',
+    issuer: 'SkillFront',
+    date: 'August 2025',
+    file: 'certificates/skillfront-information-security.pdf',
+    verifyLabel: 'Certificate · 55028085497015',
+  },
+  {
+    name: 'FortiGate 7.6 Operator',
+    issuer: 'Fortinet',
+    date: 'November 2025',
+    file: 'certificates/fortigate-operator.pdf',
+  },
+  {
+    name: 'RCNA Routing & Switching',
+    issuer: 'Ruijie Networks',
+    validUntil: 'Valid through November 2027',
+    file: 'certificates/ruijie-rcna-routing-switching.pdf',
+    verifyLabel: 'Certificate · 082270RCNA-Routing&Switching38354',
+  },
+]
+
 function ProjectCard({ project }) {
   return (
     <article className="project-card">
@@ -60,6 +123,7 @@ function App() {
         <a className="wordmark" href="#home" aria-label="Your Name, home">yn<span>.</span></a>
         <nav aria-label="Main navigation">
           <a href="#work">Work</a>
+          <a href="#certifications">Certifications</a>
           <a href="#about">About</a>
           <a className="nav-contact" href="#contact">Let&apos;s talk <span>↗</span></a>
         </nav>
@@ -86,6 +150,39 @@ function App() {
           </div>
           <div className="project-grid">
             {projects.map((project) => <ProjectCard key={project.number} project={project} />)}
+          </div>
+        </section>
+
+        <section className="certifications-section page-width" id="certifications">
+          <div className="section-heading">
+            <div>
+              <p className="eyebrow">LEARNING, VERIFIED</p>
+              <h2>Certifications<span> (09)</span></h2>
+            </div>
+            <p className="section-note">A selection of certificates and<br />professional learning.</p>
+          </div>
+          <div className="certification-grid">
+            {certifications.map((certification, index) => (
+              <article className="certification-card" key={certification.name}>
+                <span className="certification-number">{String(index + 1).padStart(2, '0')}</span>
+                <div>
+                  <p className="certification-issuer">{certification.issuer}</p>
+                  <h3>{certification.name}</h3>
+                  {(certification.date || certification.validUntil) && (
+                    <p className="certification-date">{certification.date || certification.validUntil}</p>
+                  )}
+                </div>
+                <div className="certification-links">
+                  <a href={`${import.meta.env.BASE_URL}${certification.file}`} target="_blank" rel="noreferrer">View certificate <span>↗</span></a>
+                  {certification.verify && (
+                    <a href={certification.verify} target="_blank" rel="noreferrer">
+                      {certification.verifyLabel || 'Verify online'} <span>↗</span>
+                    </a>
+                  )}
+                  {!certification.verify && certification.verifyLabel && <span>{certification.verifyLabel}</span>}
+                </div>
+              </article>
+            ))}
           </div>
         </section>
 

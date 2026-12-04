@@ -99,6 +99,26 @@ h1, h2, h3, p { margin-top: 0; }
 .round-link { width: 36px; height: 36px; flex: 0 0 36px; border: 1px solid var(--line); border-radius: 50%; display: grid; place-items: center; transition: background .2s, transform .2s; }
 .round-link:hover { background: var(--accent); transform: rotate(45deg); }
 
+.certifications-section { padding-top: 85px; padding-bottom: 112px; border-top: 1px solid var(--line); }
+.certification-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.certification-card {
+  min-height: 225px;
+  padding: 21px;
+  border: 1px solid var(--line);
+  background: #fbfbf7;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.certification-number { color: #919287; font: 9px var(--mono); margin-bottom: 24px; }
+.certification-issuer { color: var(--muted); font: 9px var(--mono); margin-bottom: 8px; }
+.certification-card h3 { max-width: 290px; margin: 0; font: 600 18px/1.35 var(--display); letter-spacing: -.04em; }
+.certification-date { margin: 7px 0 0; color: var(--muted); font-size: 11px; }
+.certification-links { display: flex; flex-wrap: wrap; gap: 8px 17px; margin-top: auto; padding-top: 25px; }
+.certification-links a, .certification-links > span { color: #526b28; font: 9px var(--mono); }
+.certification-links a span { margin-left: 4px; }
+.certification-links a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
 .about-section { background: #e9eadf; padding: 96px 0 102px; }
 .about-inner > .eyebrow { margin-bottom: 48px; }
 .about-copy { display: grid; grid-template-columns: 1.08fr .92fr; gap: 70px; }
@@ -135,6 +155,9 @@ h1, h2, h3, p { margin-top: 0; }
   .project-grid { grid-template-columns: 1fr; gap: 37px; }
   .project-card:nth-child(3) { grid-column: auto; }
   .project-art, .project-card:nth-child(3) .project-art { height: min(72vw, 340px); }
+  .certifications-section { padding-top: 62px; padding-bottom: 82px; }
+  .certification-grid { grid-template-columns: repeat(2, 1fr); }
+  .certification-card { min-height: 215px; padding: 17px; }
   .about-section { padding: 70px 0; }
   .about-inner > .eyebrow { margin-bottom: 34px; }
   .about-copy { grid-template-columns: 1fr; gap: 28px; }
@@ -150,6 +173,8 @@ h1, h2, h3, p { margin-top: 0; }
   .site-header nav a:first-child { display: none; }
   .site-footer span:nth-child(2) { display: none; }
   .project-type { font-size: 8px; }
+  .certification-grid { grid-template-columns: 1fr; }
+  .certification-card { min-height: 190px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
