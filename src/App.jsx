@@ -4,27 +4,18 @@ const focusAreas = [
     name: 'Web Apps',
     type: 'Web application development',
     description: 'Building practical web applications with thoughtful, user-friendly interfaces.',
-    theme: 'goodkind',
-    mark: 'web apps',
-    tag: 'WEB APPLICATION DEVELOPMENT',
   },
   {
     number: '02',
     name: 'Data Systems',
     type: 'Database management',
     description: 'Organizing, managing, and analyzing data to support useful decisions.',
-    theme: 'fieldnotes',
-    mark: 'data systems',
-    tag: 'DATABASES & DATA ANALYSIS',
   },
   {
     number: '03',
     name: 'Cybersecurity',
     type: 'Security · Networking · Systems',
     description: 'Developing knowledge across cybersecurity, networking, and system administration.',
-    theme: 'offscript',
-    mark: 'secure systems',
-    tag: 'SECURITY & INFRASTRUCTURE',
   },
 ]
 
@@ -97,26 +88,13 @@ const certifications = [
   },
 ]
 
-function ProjectCard({ project }) {
+function FocusCard({ area }) {
   return (
-    <article className="project-card">
-      <div className={`project-art ${project.theme}`}>
-        <div className="art-topline">
-          <span>{project.tag}</span>
-          <span>{project.number} / 03</span>
-        </div>
-        <span className="art-mark">{project.mark}</span>
-        <span className="art-orbit orbit-one" />
-        <span className="art-orbit orbit-two" />
-        <span className="art-bottomline">AREA OF FOCUS</span>
-      </div>
-      <div className="project-info">
-        <div>
-          <p className="project-type">{project.number} / {project.type}</p>
-          <h3>{project.name}</h3>
-          <p className="project-description">{project.description}</p>
-        </div>
-      </div>
+    <article className="focus-card">
+      <span className="focus-number">{area.number}</span>
+      <p className="focus-type">{area.type}</p>
+      <h3>{area.name}</h3>
+      <p className="focus-description">{area.description}</p>
     </article>
   )
 }
@@ -142,7 +120,6 @@ function App() {
             <p>I&apos;m Edzhel M. Teodoro. My Information Technology background spans web application development, data management, cybersecurity, and system administration.</p>
             <a className="scroll-link" href="#work">SCROLL TO EXPLORE <span>↓</span></a>
           </div>
-          <span className="hero-spark" aria-hidden="true">✳</span>
         </section>
 
         <section className="work-section page-width" id="work">
@@ -154,7 +131,7 @@ function App() {
             <p className="section-note">Web applications, data systems,<br />and cybersecurity.</p>
           </div>
           <div className="project-grid">
-            {focusAreas.map((project) => <ProjectCard key={project.number} project={project} />)}
+            {focusAreas.map((area) => <FocusCard key={area.number} area={area} />)}
           </div>
         </section>
 
