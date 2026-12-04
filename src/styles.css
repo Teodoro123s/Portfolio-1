@@ -36,8 +36,8 @@ h1, h2, h3, p { margin-top: 0; }
   align-items: center;
   border-bottom: 1px solid var(--line);
 }
-.wordmark { color: var(--maroon); font-size: 25px; font-weight: 700; letter-spacing: -1.5px; }
-.wordmark span { color: #a44a63; }
+.wordmark { color: var(--ink); font-size: 15px; font-weight: 700; letter-spacing: .01em; }
+.wordmark span { color: var(--maroon); }
 .menu-toggle { display: none; }
 .site-header nav { display: flex; align-items: center; gap: 30px; font-size: 13px; }
 .site-header nav a:not(.nav-contact):hover, .site-footer a:hover { color: var(--maroon); }
@@ -134,11 +134,12 @@ h1, h2, h3, p { margin-top: 0; }
 .contact-section h2 span { color: #e7bdca; }
 .contact-link { display: inline-flex; align-items: center; gap: 24px; padding-bottom: 7px; border-bottom: 1px solid rgba(255, 255, 255, .55); font-size: 14px; }
 .contact-link span { color: #e7bdca; }
-.social-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 24px; }
-.social-links a, .social-link-pending { color: #fff; font-size: 12px; font-weight: 600; }
-.social-links a:hover { color: #e7bdca; text-decoration: underline; text-underline-offset: 4px; }
-.social-links a span { color: #e7bdca; font-size: 10px; }
-.social-link-pending small { margin-left: 5px; color: #e7bdca; font-size: 8px; letter-spacing: .04em; }
+.social-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 24px; }
+.social-link { display: inline-grid; width: 40px; height: 40px; place-items: center; color: #fff; border: 1px solid rgba(255, 255, 255, .4); border-radius: 50%; transition: color .18s ease, background-color .18s ease, transform .18s ease; }
+.social-link svg { display: block; width: 18px; height: 18px; }
+.social-link:hover { color: var(--maroon-dark); background: #fff; transform: translateY(-2px); }
+.social-link-disabled { opacity: .45; cursor: not-allowed; }
+.social-link-disabled:hover { color: #fff; background: transparent; transform: none; }
 .contact-bottom { margin-top: 66px; padding-top: 15px; border-top: 1px solid rgba(255, 255, 255, .22); display: flex; justify-content: space-between; color: #ead9df; font-size: 9px; font-weight: 600; letter-spacing: .06em; }
 .site-footer { min-height: 66px; border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 10px; }
 

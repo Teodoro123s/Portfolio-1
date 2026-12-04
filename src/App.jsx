@@ -109,6 +109,32 @@ function FocusCard({ area }) {
   )
 }
 
+function SocialIcon({ platform }) {
+  if (platform === 'Facebook') {
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path fill="currentColor" d="M13.5 21v-7.5h2.52l.38-2.92H13.5V8.72c0-.85.24-1.43 1.46-1.43h1.56V4.68c-.27-.04-1.2-.12-2.28-.12-2.27 0-3.82 1.39-3.82 3.95v2.07H7.86v2.92h2.56V21z" />
+      </svg>
+    )
+  }
+
+  if (platform === 'LinkedIn') {
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path fill="currentColor" d="M6.4 8.7H3.2V20h3.2zm-1.6-1.5a1.85 1.85 0 1 0 0-3.7 1.85 1.85 0 0 0 0 3.7M20.8 13.5c0-3.04-1.62-4.45-3.78-4.45a3.26 3.26 0 0 0-2.93 1.6h-.05V8.7h-3.1V20h3.23v-5.6c0-1.48.28-2.92 2.12-2.92 1.81 0 1.83 1.7 1.83 3.01V20h3.23z" />
+      </svg>
+    )
+  }
+
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <rect x="4.25" y="4.25" width="15.5" height="15.5" rx="4.5" fill="none" stroke="currentColor" strokeWidth="1.8" />
+      <circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" strokeWidth="1.8" />
+      <circle cx="17.25" cy="6.9" r="1" fill="currentColor" />
+    </svg>
+  )
+}
+
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const customCursorRef = useRef(null)
@@ -221,7 +247,7 @@ function App() {
   return (
     <>
       <header className="site-header">
-        <a className="wordmark" href="#home" aria-label="Edzhel Teodoro, home">et<span>.</span></a>
+        <a className="wordmark" href="#home" aria-label="Edzhel Teodoro, home">Edzhel <span>Teodoro</span></a>
         <button
           className={`menu-toggle${menuOpen ? ' is-open' : ''}`}
           id="menu-toggle"
@@ -332,12 +358,12 @@ function App() {
           <a className="contact-link" href="https://github.com/Teodoro123s" target="_blank" rel="noreferrer">Connect on GitHub <span>↗</span></a>
           <nav className="social-links" aria-label="Social media profiles">
             {socialProfiles.map((profile) => profile.url ? (
-              <a key={profile.name} href={profile.url} target="_blank" rel="noreferrer">
-                {profile.name} <span aria-hidden="true">↗</span>
+              <a className="social-link" key={profile.name} href={profile.url} target="_blank" rel="noreferrer" aria-label={profile.name} title={profile.name}>
+                <SocialIcon platform={profile.name} />
               </a>
             ) : (
-              <span className="social-link-pending" key={profile.name}>
-                {profile.name} <small>COMING SOON</small>
+              <span className="social-link social-link-disabled" key={profile.name} role="img" aria-label={`${profile.name} profile link coming soon`} title={`${profile.name} profile link coming soon`}>
+                <SocialIcon platform={profile.name} />
               </span>
             ))}
           </nav>
