@@ -154,7 +154,8 @@ function App() {
     const moveCursor = (event) => {
       if (event.pointerType !== 'mouse') return
       cursor.style.transform = `translate3d(${event.clientX}px, ${event.clientY}px, 0) translate(-50%, -50%)`
-      cursor.classList.add('is-visible')
+      document.documentElement.classList.add('has-custom-cursor')
+      cursor.classList.toggle('is-visible', cursor.classList.contains('is-hovering'))
     }
 
     const updateHoverState = (event) => {
@@ -162,22 +163,35 @@ function App() {
       const target = event.target
       const isInteractive = target instanceof Element && target.closest('a, button, input, select, textarea, [role="button"]')
       cursor.classList.toggle('is-hovering', Boolean(isInteractive))
+      cursor.classList.toggle('is-visible', Boolean(isInteractive))
+      document.documentElement.classList.add('has-custom-cursor')
     }
 
     const setClickState = (event) => {
-      if (event.pointerType === 'mouse') cursor.classList.add('is-clicking')
+      if (event.pointerType === 'mouse') {
+        cursor.classList.add('is-clicking', 'is-visible')
+        document.documentElement.classList.add('has-custom-cursor')
+      }
     }
 
     const clearClickState = (event) => {
-      if (event.pointerType === 'mouse') cursor.classList.remove('is-clicking')
+      if (event.pointerType === 'mouse') {
+        cursor.classList.remove('is-clicking')
+        if (!cursor.classList.contains('is-hovering')) cursor.classList.remove('is-visible')
+      }
     }
 
-    const hideCursor = () => cursor.classList.remove('is-visible', 'is-hovering', 'is-clicking')
+    const hideCursor = () => {
+      cursor.classList.remove('is-visible', 'is-hovering', 'is-clicking')
+      document.documentElement.classList.remove('has-custom-cursor')
+    }
     const hideForKeyboard = (event) => {
-      if (event.key === 'Tab') hideCursor()
+      if (event.key === 'Tab') {
+        hideCursor()
+        document.documentElement.classList.remove('has-custom-cursor')
+      }
     }
 
-    document.documentElement.classList.add('has-custom-cursor')
     document.addEventListener('pointermove', moveCursor, { passive: true })
     document.addEventListener('pointerover', updateHoverState)
     document.addEventListener('pointerdown', setClickState)
