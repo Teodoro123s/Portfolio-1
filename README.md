@@ -1,6 +1,6 @@
 # Edzhel M. Teodoro — Portfolio
 
-A lightweight portfolio template built with React and Vite. It is responsive, uses CSS-made project artwork (no image setup required), and deploys to GitHub Pages when you push to `main`.
+A responsive React and Vite portfolio for Edzhel M. Teodoro, with a replaceable profile image, certification links, and a mobile-friendly navigation menu.
 
 ## Get started
 
@@ -13,11 +13,14 @@ Create a production build with `npm run build`, or preview it locally with `npm 
 
 ## Make it yours
 
-- Update the name, introduction, location, and contact email in `src/App.jsx`.
-- Change the project titles and descriptions in the `projects` list in `src/App.jsx`.
+- Update the name, introduction, and profile details in `src/App.jsx`.
+- Replace `public/images/profile-placeholder.svg` with a portrait image, then update the `profileImage` path and image alt text in `src/App.jsx` if you change the filename.
+- Edit the focus areas in `src/App.jsx`.
 - Edit the `certifications` list in `src/App.jsx` and add or replace certificate PDFs in `public/certificates`.
 - Adjust colors, typography, and layout in `src/styles.css`.
 - Update the page title and description in `index.html`.
+
+The mobile menu and scroll-reveal effects are keyboard-friendly and respect reduced-motion preferences. The site uses a Content Security Policy to limit scripts and resources; review it in `index.html` before adding third-party embeds or services.
 
 ## Publish with GitHub Pages
 

@@ -1,3 +1,7 @@
+import { useEffect, useState } from 'react'
+
+const profileImage = `${import.meta.env.BASE_URL}images/profile-placeholder.svg`
+
 const focusAreas = [
   {
     number: '01',
@@ -90,7 +94,7 @@ const certifications = [
 
 function FocusCard({ area }) {
   return (
-    <article className="focus-card">
+    <article className="focus-card" data-reveal>
       <span className="focus-number">{area.number}</span>
       <p className="focus-type">{area.type}</p>
       <h3>{area.name}</h3>
@@ -100,25 +104,91 @@ function FocusCard({ area }) {
 }
 
 function App() {
+  const [menuOpen, setMenuOpen] = useState(false)
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+      return
+    }
+
+    const revealItems = document.querySelectorAll('[data-reveal]')
+    if (revealItems.length === 0) return
+
+    const observer = new IntersectionObserver((entries, currentObserver) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible')
+          currentObserver.unobserve(entry.target)
+        }
+      })
+    }, { threshold: 0.12 })
+
+    document.documentElement.classList.add('reveal-enabled')
+    revealItems.forEach((item) => observer.observe(item))
+
+    return () => {
+      observer.disconnect()
+      document.documentElement.classList.remove('reveal-enabled')
+    }
+  }, [])
+
+  useEffect(() => {
+    if (!menuOpen) return
+
+    const closeOnEscape = (event) => {
+      if (event.key === 'Escape') {
+        setMenuOpen(false)
+        document.getElementById('menu-toggle')?.focus()
+      }
+    }
+
+    window.addEventListener('keydown', closeOnEscape)
+    return () => window.removeEventListener('keydown', closeOnEscape)
+  }, [menuOpen])
+
   return (
     <>
       <header className="site-header">
         <a className="wordmark" href="#home" aria-label="Edzhel Teodoro, home">et<span>.</span></a>
-        <nav aria-label="Main navigation">
-          <a href="#work">Focus</a>
-          <a href="#certifications">Certifications</a>
-          <a href="#about">About</a>
-          <a className="nav-contact" href="#contact">Let&apos;s talk <span>↗</span></a>
+        <button
+          className={`menu-toggle${menuOpen ? ' is-open' : ''}`}
+          id="menu-toggle"
+          type="button"
+          aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-controls="primary-navigation"
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          <span aria-hidden="true" />
+          <span aria-hidden="true" />
+          <span aria-hidden="true" />
+        </button>
+        <nav className={`site-nav${menuOpen ? ' is-open' : ''}`} id="primary-navigation" aria-label="Main navigation">
+          <a href="#work" onClick={() => setMenuOpen(false)}>Focus</a>
+          <a href="#certifications" onClick={() => setMenuOpen(false)}>Certifications</a>
+          <a href="#about" onClick={() => setMenuOpen(false)}>About</a>
+          <a className="nav-contact" href="#contact" onClick={() => setMenuOpen(false)}>Let&apos;s talk <span>↗</span></a>
         </nav>
       </header>
 
       <main>
         <section className="hero page-width" id="home">
-          <div className="eyebrow"><span className="status-dot" /> INFORMATION TECHNOLOGY · WEB · CYBERSECURITY</div>
-          <h1>Building useful<br />things for a<br /><span>connected world.</span></h1>
-          <div className="hero-bottom">
-            <p>I&apos;m Edzhel M. Teodoro. My Information Technology background spans web application development, data management, cybersecurity, and system administration.</p>
-            <a className="scroll-link" href="#work">SCROLL TO EXPLORE <span>↓</span></a>
+          <div className="hero-layout">
+            <div className="hero-copy">
+              <div className="eyebrow" data-reveal><span className="status-dot" /> INFORMATION TECHNOLOGY · WEB · CYBERSECURITY</div>
+              <h1 data-reveal>Building useful<br />things for a<br /><span>connected world.</span></h1>
+              <div className="hero-bottom" data-reveal>
+                <p>I&apos;m Edzhel M. Teodoro. My Information Technology background spans web application development, data management, cybersecurity, and system administration.</p>
+                <a className="scroll-link" href="#work">SCROLL TO EXPLORE <span>↓</span></a>
+              </div>
+            </div>
+            <figure className="profile-visual" data-reveal>
+              <img src={profileImage} alt="Illustrated profile placeholder; replace with your portrait" />
+              <figcaption>
+                <strong>Edzhel M. Teodoro</strong>
+                <span>Information Technology</span>
+              </figcaption>
+            </figure>
           </div>
         </section>
 
@@ -145,7 +215,7 @@ function App() {
           </div>
           <div className="certification-grid">
             {certifications.map((certification, index) => (
-              <article className="certification-card" key={certification.name}>
+              <article className="certification-card" key={certification.name} data-reveal>
                 <span className="certification-number">{String(index + 1).padStart(2, '0')}</span>
                 <div>
                   <p className="certification-issuer">{certification.issuer}</p>
@@ -171,7 +241,7 @@ function App() {
         <section className="about-section" id="about">
           <div className="page-width about-inner">
             <p className="eyebrow">ABOUT EDZHEL</p>
-            <div className="about-copy">
+            <div className="about-copy" data-reveal>
               <h2>Technology with<br /><span>a thoughtful purpose.</span></h2>
               <div className="about-details">
                 <p>My education includes a Bachelor of Science in Information Technology at Southwestern University PHINMA. I&apos;m interested in building useful applications and understanding the systems and data behind them.</p>
