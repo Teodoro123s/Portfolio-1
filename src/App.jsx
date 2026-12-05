@@ -2,24 +2,68 @@ import { useEffect, useRef, useState } from 'react'
 
 const profileImage = `${import.meta.env.BASE_URL}images/profile-placeholder.svg`
 
-const focusAreas = [
+const projects = [
   {
-    number: '01',
-    name: 'Web Apps',
-    type: 'Web application development',
-    description: 'Building practical web applications with thoughtful, user-friendly interfaces.',
+    name: 'Digital Health Management System (F1KD)',
+    type: 'Full-stack web application · Digital health',
+    description: 'A beneficiary monitoring and reporting application supporting the First 1000 Days program.',
+    role: 'Student project contributor',
+    contributions: [
+      'Worked on role-aware dashboards and access workflows.',
+      'Contributed to backend report data and maternal check-up records.',
+    ],
+    features: [
+      'Beneficiary and maternal/child health record management',
+      'Role-aware dashboards for program users',
+      'Community and program reporting workflows',
+    ],
+    technologies: ['React', 'Vite', 'Node.js', 'Express', 'MariaDB', 'MinIO', 'Docker Compose'],
+    repository: 'https://github.com/Teodoro123s/F1KD',
+    screenshots: [],
   },
   {
-    number: '02',
-    name: 'Data Systems',
-    type: 'Database management',
-    description: 'Organizing, managing, and analyzing data to support useful decisions.',
+    name: 'DTR Tracking System',
+    type: 'Mobile application · Web administration',
+    description: 'An attendance tracking system with a student mobile app and an administration interface.',
+    role: 'Student project contributor',
+    contributions: [
+      'Worked on student time-in/time-out and attendance tracking workflows.',
+      'Contributed to administrative record management and reporting features.',
+    ],
+    features: [
+      'Student attendance time-in and time-out',
+      'Attendance validation and record management',
+      'Administrative workflows, notifications, and reports',
+    ],
+    technologies: ['React Native', 'Expo', 'React', 'Node.js', 'Firebase Firestore'],
+    repository: 'https://github.com/Teodoro123s/DTR-system',
+    screenshots: [
+      { src: 'projects/dtr-home.png', alt: 'DTR Tracking System student app home screen', caption: 'Student app home' },
+      { src: 'projects/dtr-tracker.png', alt: 'DTR Tracking System attendance calendar screen', caption: 'Attendance tracker' },
+    ],
+  },
+]
+
+const skillGroups = [
+  {
+    name: 'Web Application Development',
+    skills: ['JavaScript', 'React', 'Vite', 'React Router', 'React Native', 'Expo'],
   },
   {
-    number: '03',
+    name: 'Database Management',
+    skills: ['MariaDB', 'MySQL', 'Firebase Firestore'],
+  },
+  {
     name: 'Cybersecurity',
-    type: 'Security · Networking · Systems',
-    description: 'Developing knowledge across cybersecurity, networking, and system administration.',
+    skills: ['Authentication', 'Role-based access control', 'JWT', 'bcrypt'],
+  },
+  {
+    name: 'Networking',
+    skills: ['Routing & switching'],
+  },
+  {
+    name: 'System Administration',
+    skills: ['Docker', 'Docker Compose', 'Application configuration'],
   },
 ]
 
@@ -28,6 +72,7 @@ const certifications = [
     name: 'Google Data Analytics',
     issuer: 'Google · Coursera',
     date: 'September 2026',
+    category: 'Data Analytics',
     file: 'certificates/google-data-analytics.pdf',
     verify: 'https://coursera.org/verify/professional-cert/8R1EP4OVAEGX',
   },
@@ -35,12 +80,14 @@ const certifications = [
     name: 'Ethical Hacker',
     issuer: 'Cisco Networking Academy',
     date: 'July 2025',
+    category: 'Cybersecurity',
     file: 'certificates/ethical-hacker.pdf',
   },
   {
     name: 'AI for Data Analysis',
     issuer: 'Coursera',
     date: 'September 2026',
+    category: 'Data Analytics',
     file: 'certificates/ai-for-data-analysis.pdf',
     verify: 'https://coursera.org/verify/9LWA2VJ3FCYI',
   },
@@ -48,12 +95,14 @@ const certifications = [
     name: 'Data Responsibility',
     issuer: 'Coursera',
     date: 'July 2026',
+    category: 'Data Analytics',
     file: 'certificates/data-responsibility.pdf',
     verify: 'https://coursera.org/verify/963X9TNXWPUE',
   },
   {
     name: 'Certified Associate in Cybersecurity',
     issuer: 'Fortinet',
+    category: 'Cybersecurity',
     file: 'certificates/fortinet-certified-associate.pdf',
     verify: 'https://training.fortinet.com/admin/tool/certificate/index.php',
     verifyLabel: 'Verify · 8784298247ET',
@@ -62,12 +111,14 @@ const certifications = [
     name: 'Firebase Appreciation',
     issuer: 'Firebase',
     date: 'July 2025',
+    category: 'Development',
     file: 'certificates/firebase-appreciation.pdf',
   },
   {
     name: 'ISO/IEC 27001:2022 Information Security Associate',
     issuer: 'SkillFront',
     date: 'August 2025',
+    category: 'Cybersecurity',
     file: 'certificates/skillfront-information-security.pdf',
     verifyLabel: 'Certificate · 55028085497015',
   },
@@ -75,12 +126,14 @@ const certifications = [
     name: 'FortiGate 7.6 Operator',
     issuer: 'Fortinet',
     date: 'November 2025',
+    category: 'Cybersecurity',
     file: 'certificates/fortigate-operator.pdf',
   },
   {
     name: 'RCNA Routing & Switching',
     issuer: 'Ruijie Networks',
     validUntil: 'Valid through November 2027',
+    category: 'Networking',
     file: 'certificates/ruijie-rcna-routing-switching.pdf',
     verifyLabel: 'Certificate · 082270RCNA-Routing&Switching38354',
   },
@@ -88,8 +141,17 @@ const certifications = [
     name: 'Certified Network Specialist',
     issuer: 'EnGenius',
     date: 'October 2024',
+    category: 'Networking',
     file: 'certificates/engenius-certified-network-specialist.png',
   },
+]
+
+const certificationCategories = ['All', 'Development', 'Cybersecurity', 'Networking', 'Data Analytics']
+
+const education = [
+  { institution: 'Southwestern University PHINMA', program: 'Bachelor of Science in Information Technology', status: 'Currently studying' },
+  { institution: 'Sisters of Mary School – Boystown, Inc.', program: 'Previous education' },
+  { institution: 'Sagasa Elementary School', program: 'Previous education' },
 ]
 
 const socialProfiles = [
@@ -98,13 +160,80 @@ const socialProfiles = [
   { name: 'Instagram', url: null },
 ]
 
-function FocusCard({ area }) {
+function ProjectCard({ project, index }) {
   return (
-    <article className="focus-card" data-reveal>
-      <span className="focus-number">{area.number}</span>
-      <p className="focus-type">{area.type}</p>
-      <h3>{area.name}</h3>
-      <p className="focus-description">{area.description}</p>
+    <article className="project-card" data-reveal>
+      <div className="project-card-heading">
+        <span className="project-number">{String(index + 1).padStart(2, '0')}</span>
+        <a href={project.repository} target="_blank" rel="noreferrer" aria-label={`View ${project.name} repository`}>
+          GitHub repository <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+      <p className="project-type">{project.type}</p>
+      <h3>{project.name}</h3>
+      <p className="project-description">{project.description}</p>
+
+      {project.screenshots.length > 0 ? (
+        <div className="project-gallery" aria-label={`${project.name} screenshots`}>
+          {project.screenshots.map((screenshot) => (
+            <figure key={screenshot.src}>
+              <img
+                src={`${import.meta.env.BASE_URL}${screenshot.src}`}
+                alt={screenshot.alt}
+                width="1125"
+                height="2436"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>{screenshot.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+      ) : (
+        <p className="project-image-pending">Project screenshots will be added when an actual interface capture is available.</p>
+      )}
+
+      <div className="project-details">
+        <div>
+          <h4>My role</h4>
+          <p>{project.role}</p>
+        </div>
+        <div>
+          <h4>Contributions</h4>
+          <ul>{project.contributions.map((contribution) => <li key={contribution}>{contribution}</li>)}</ul>
+        </div>
+        <div>
+          <h4>Key features</h4>
+          <ul>{project.features.map((feature) => <li key={feature}>{feature}</li>)}</ul>
+        </div>
+      </div>
+
+      <div className="project-technologies">
+        {project.technologies.map((technology) => <span key={technology}>{technology}</span>)}
+      </div>
+    </article>
+  )
+}
+
+function SkillCard({ group, index }) {
+  return (
+    <article className="skill-card" data-reveal>
+      <span className="skill-number">{String(index + 1).padStart(2, '0')}</span>
+      <h3>{group.name}</h3>
+      <ul className="skill-tags">
+        {group.skills.map((skill) => <li key={skill}>{skill}</li>)}
+      </ul>
+    </article>
+  )
+}
+
+function EducationCard({ item, index }) {
+  return (
+    <article className="education-card" data-reveal>
+      <span className="education-number">{String(index + 1).padStart(2, '0')}</span>
+      <h3>{item.institution}</h3>
+      <p>{item.program}</p>
+      {item.status && <span className="education-status">{item.status}</span>}
     </article>
   )
 }
@@ -137,7 +266,11 @@ function SocialIcon({ platform }) {
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [selectedCertificationCategory, setSelectedCertificationCategory] = useState('All')
   const customCursorRef = useRef(null)
+  const visibleCertifications = selectedCertificationCategory === 'All'
+    ? certifications
+    : certifications.filter((certification) => certification.category === selectedCertificationCategory)
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
@@ -262,10 +395,12 @@ function App() {
           <span aria-hidden="true" />
         </button>
         <nav className={`site-nav${menuOpen ? ' is-open' : ''}`} id="primary-navigation" aria-label="Main navigation">
-          <a href="#work" onClick={() => setMenuOpen(false)}>Focus</a>
+          <a href="#projects" onClick={() => setMenuOpen(false)}>Projects</a>
+          <a href="#skills" onClick={() => setMenuOpen(false)}>Skills</a>
           <a href="#certifications" onClick={() => setMenuOpen(false)}>Certifications</a>
+          <a href="#education" onClick={() => setMenuOpen(false)}>Education</a>
           <a href="#about" onClick={() => setMenuOpen(false)}>About</a>
-          <a className="nav-contact" href="#contact" onClick={() => setMenuOpen(false)}>Let&apos;s talk <span>↗</span></a>
+          <a className="nav-contact" href="#contact" onClick={() => setMenuOpen(false)}>Contact <span>↗</span></a>
         </nav>
       </header>
 
@@ -273,33 +408,54 @@ function App() {
         <section className="hero page-width" id="home">
           <div className="hero-layout">
             <div className="hero-copy">
-              <div className="eyebrow" data-reveal><span className="status-dot" /> INFORMATION TECHNOLOGY · WEB · CYBERSECURITY</div>
-              <h1 data-reveal>Building useful<br />things for a<br /><span>connected world.</span></h1>
+              <div className="eyebrow" data-reveal><span className="status-dot" /> INFORMATION TECHNOLOGY STUDENT · SOUTHWESTERN UNIVERSITY PHINMA</div>
+              <h1 data-reveal>Hi, I&apos;m Edzhel<br /><span>M. Teodoro.</span></h1>
+              <p className="hero-role" data-reveal>Information Technology Student &amp; Aspiring IT Professional</p>
               <div className="hero-bottom" data-reveal>
-                <p>I&apos;m Edzhel M. Teodoro. My Information Technology background spans web application development, data management, cybersecurity, and system administration.</p>
-                <a className="scroll-link" href="#work">SCROLL TO EXPLORE <span>↓</span></a>
+                <p>I build web-based solutions and explore database management, cybersecurity, networking, and system administration while pursuing my BS in Information Technology.</p>
+              </div>
+              <div className="hero-actions" data-reveal>
+                <a className="button button-primary" href="#projects">View Projects <span aria-hidden="true">↗</span></a>
+                <button className="button button-secondary" type="button" disabled title="The updated CV will be available after it is provided">Download CV <span>Coming soon</span></button>
+              </div>
+              <div className="hero-socials" data-reveal>
+                <a href="https://github.com/Teodoro123s" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+                <a href="https://www.linkedin.com/in/edzhel-teodoro" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
               </div>
             </div>
             <figure className="profile-visual" data-reveal>
               <img src={profileImage} alt="Illustrated profile placeholder; replace with your portrait" />
               <figcaption>
                 <strong>Edzhel M. Teodoro</strong>
-                <span>Information Technology</span>
+                <span>IT Student · Southwestern University PHINMA</span>
               </figcaption>
             </figure>
           </div>
         </section>
 
-        <section className="work-section page-width" id="work">
+        <section className="projects-section page-width" id="projects">
           <div className="section-heading">
             <div>
-              <p className="eyebrow">INFORMATION TECHNOLOGY</p>
-              <h2>Areas of focus<span> (03)</span></h2>
+              <p className="eyebrow">SELECTED WORK</p>
+              <h2>Featured projects<span> ({String(projects.length).padStart(2, '0')})</span></h2>
             </div>
-            <p className="section-note">Web applications, data systems,<br />and cybersecurity.</p>
+            <p className="section-note">Practical systems built for<br />real-world workflows.</p>
           </div>
-          <div className="project-grid">
-            {focusAreas.map((area) => <FocusCard key={area.number} area={area} />)}
+          <div className="projects-grid">
+            {projects.map((project, index) => <ProjectCard key={project.name} project={project} index={index} />)}
+          </div>
+        </section>
+
+        <section className="skills-section page-width" id="skills">
+          <div className="section-heading">
+            <div>
+              <p className="eyebrow">TOOLS &amp; KNOWLEDGE</p>
+              <h2>Technical skills<span> ({String(skillGroups.length).padStart(2, '0')})</span></h2>
+            </div>
+            <p className="section-note">Grouped by area; no proficiency<br />levels are implied.</p>
+          </div>
+          <div className="skills-grid">
+            {skillGroups.map((group, index) => <SkillCard key={group.name} group={group} index={index} />)}
           </div>
         </section>
 
@@ -311,13 +467,27 @@ function App() {
             </div>
             <p className="section-note">A selection of certificates and<br />professional learning.</p>
           </div>
+          <div className="certification-filters" aria-label="Filter certifications">
+            {certificationCategories.map((category) => (
+              <button
+                key={category}
+                type="button"
+                className={selectedCertificationCategory === category ? 'is-selected' : ''}
+                aria-pressed={selectedCertificationCategory === category}
+                onClick={() => setSelectedCertificationCategory(category)}
+              >
+                {category}
+              </button>
+            ))}
+          </div>
           <div className="certification-grid">
-            {certifications.map((certification, index) => (
-              <article className="certification-card" key={certification.name} data-reveal>
+            {visibleCertifications.map((certification, index) => (
+              <article className="certification-card" key={certification.name}>
                 <span className="certification-number">{String(index + 1).padStart(2, '0')}</span>
                 <div>
                   <p className="certification-issuer">{certification.issuer}</p>
                   <h3>{certification.name}</h3>
+                  <span className="certification-category">{certification.category}</span>
                   {(certification.date || certification.validUntil) && (
                     <p className="certification-date">{certification.date || certification.validUntil}</p>
                   )}
@@ -342,20 +512,38 @@ function App() {
             <div className="about-copy" data-reveal>
               <h2>Technology with<br /><span>a thoughtful purpose.</span></h2>
               <div className="about-details">
-                <p>I&apos;m an Information Technology student at Southwestern University PHINMA, interested in web application development, database management, cybersecurity, networking, and system administration. I enjoy learning how technology can solve practical problems and continue to build my skills through study and hands-on practice.</p>
+                <p>I&apos;m an Information Technology student at Southwestern University PHINMA building a foundation in application development, data systems, and IT infrastructure. I enjoy turning practical needs into usable software and learning through projects, coursework, and certifications.</p>
                 <div className="about-meta">
-                  <p><span>EDUCATION</span>BS Information Technology<br />Southwestern University PHINMA</p>
-                  <p><span>AREAS OF FOCUS</span>Web applications, databases,<br />cybersecurity, system administration</p>
+                  <p><span>TECHNICAL INTERESTS</span>Web development, databases,<br />cybersecurity, networking</p>
+                  <p><span>CAREER OBJECTIVE</span>Grow into an IT professional who<br />builds reliable, useful systems.</p>
+                  <p><span>LEARNING APPROACH</span>Hands-on projects, academic work,<br />and continued technical study.</p>
                 </div>
               </div>
             </div>
           </div>
         </section>
 
+        <section className="education-section page-width" id="education">
+          <div className="section-heading">
+            <div>
+              <p className="eyebrow">ACADEMIC BACKGROUND</p>
+              <h2>Education<span> (03)</span></h2>
+            </div>
+            <p className="section-note">Learning and growth at every stage.</p>
+          </div>
+          <div className="education-grid">
+            {education.map((item, index) => <EducationCard key={item.institution} item={item} index={index} />)}
+          </div>
+        </section>
+
         <section className="contact-section page-width" id="contact">
           <p className="eyebrow"><span className="status-dot" /> GET IN TOUCH</p>
-          <h2>Have a project<br />or question? <span>Let&apos;s talk.</span></h2>
-          <a className="contact-link" href="https://github.com/Teodoro123s" target="_blank" rel="noreferrer">Connect on GitHub <span>↗</span></a>
+          <h2>Have a project<br />or question? <span>Let&apos;s connect.</span></h2>
+          <p className="contact-intro">Connect with me on GitHub or LinkedIn. I&apos;m open to learning, collaboration, and new opportunities.</p>
+          <div className="contact-actions">
+            <a className="contact-link" href="https://github.com/Teodoro123s" target="_blank" rel="noreferrer">Connect on GitHub <span>↗</span></a>
+            <a className="contact-link" href="https://www.linkedin.com/in/edzhel-teodoro" target="_blank" rel="noreferrer">Connect on LinkedIn <span>↗</span></a>
+          </div>
           <nav className="social-links" aria-label="Social media profiles">
             {socialProfiles.map((profile) => profile.url ? (
               <a className="social-link" key={profile.name} href={profile.url} target="_blank" rel="noreferrer" aria-label={profile.name} title={profile.name}>
