@@ -342,7 +342,7 @@ function App() {
             <div className="about-copy" data-reveal>
               <h2>Technology with<br /><span>a thoughtful purpose.</span></h2>
               <div className="about-details">
-                <p>My education includes a Bachelor of Science in Information Technology at Southwestern University PHINMA. I&apos;m interested in building useful applications and understanding the systems and data behind them.</p>
+                <p>I&apos;m an Information Technology student at Southwestern University PHINMA, interested in web application development, database management, cybersecurity, networking, and system administration. I enjoy learning how technology can solve practical problems and continue to build my skills through study and hands-on practice.</p>
                 <div className="about-meta">
                   <p><span>EDUCATION</span>BS Information Technology<br />Southwestern University PHINMA</p>
                   <p><span>AREAS OF FOCUS</span>Web applications, databases,<br />cybersecurity, system administration</p>
