@@ -107,8 +107,10 @@ h1, h2, h3, p { margin-top: 0; }
 .project-card h3 { margin: 0; font-size: 21px; font-weight: 600; line-height: 1.35; letter-spacing: -.025em; }
 .project-description { margin: 9px 0 18px; color: var(--muted); font-size: 13px; line-height: 1.65; }
 .project-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0 0 20px; }
+.project-gallery-landscape { grid-template-columns: minmax(0, 1fr); }
 .project-gallery figure { min-width: 0; margin: 0; }
 .project-gallery img { display: block; width: 100%; max-height: 350px; aspect-ratio: 1125 / 2436; object-fit: contain; background: #f7f4f5; border: 1px solid var(--line); border-radius: 4px; }
+.project-gallery-landscape img { height: auto; aspect-ratio: auto; }
 .project-gallery figcaption { margin-top: 6px; color: var(--muted); font-size: 10px; text-align: center; }
 .project-image-pending { margin: 0 0 20px; padding: 20px 14px; color: var(--muted); background: #f7f4f5; border: 1px dashed #cbb8bf; border-radius: 4px; font-size: 11px; text-align: center; }
 .project-details { display: grid; gap: 15px; padding-top: 18px; border-top: 1px solid var(--line); }

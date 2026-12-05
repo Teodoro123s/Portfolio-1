@@ -19,7 +19,16 @@ const projects = [
     ],
     technologies: ['React', 'Vite', 'Node.js', 'Express', 'MariaDB', 'MinIO', 'Docker Compose'],
     repository: 'https://github.com/Teodoro123s/F1KD',
-    screenshots: [],
+    imageLayout: 'landscape',
+    screenshots: [
+      {
+        src: 'projects/f1kd-dashboard.png',
+        alt: 'F1KD health system dashboard showing staff accounts and operational activity',
+        caption: 'F1KD management dashboard',
+        width: 1779,
+        height: 768,
+      },
+    ],
   },
   {
     name: 'DTR Tracking System',
@@ -37,9 +46,10 @@ const projects = [
     ],
     technologies: ['React Native', 'Expo', 'React', 'Node.js', 'Firebase Firestore'],
     repository: 'https://github.com/Teodoro123s/DTR-system',
+    imageLayout: 'portrait',
     screenshots: [
-      { src: 'projects/dtr-home.png', alt: 'DTR Tracking System student app home screen', caption: 'Student app home' },
-      { src: 'projects/dtr-tracker.png', alt: 'DTR Tracking System attendance calendar screen', caption: 'Attendance tracker' },
+      { src: 'projects/dtr-home.png', alt: 'DTR Tracking System student app home screen', caption: 'Student app home', width: 1125, height: 2436 },
+      { src: 'projects/dtr-tracker.png', alt: 'DTR Tracking System attendance calendar screen', caption: 'Attendance tracker', width: 1125, height: 2436 },
     ],
   },
 ]
@@ -174,14 +184,14 @@ function ProjectCard({ project, index }) {
       <p className="project-description">{project.description}</p>
 
       {project.screenshots.length > 0 ? (
-        <div className="project-gallery" aria-label={`${project.name} screenshots`}>
+        <div className={`project-gallery${project.imageLayout === 'landscape' ? ' project-gallery-landscape' : ''}`} aria-label={`${project.name} screenshots`}>
           {project.screenshots.map((screenshot) => (
             <figure key={screenshot.src}>
               <img
                 src={`${import.meta.env.BASE_URL}${screenshot.src}`}
                 alt={screenshot.alt}
-                width="1125"
-                height="2436"
+                width={screenshot.width}
+                height={screenshot.height}
                 loading="lazy"
                 decoding="async"
               />
@@ -416,7 +426,6 @@ function App() {
               </div>
               <div className="hero-actions" data-reveal>
                 <a className="button button-primary" href="#projects">View Projects <span aria-hidden="true">↗</span></a>
-                <button className="button button-secondary" type="button" disabled title="The updated CV will be available after it is provided">Download CV <span>Coming soon</span></button>
               </div>
               <div className="hero-socials" data-reveal>
                 <a href="https://github.com/Teodoro123s" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>

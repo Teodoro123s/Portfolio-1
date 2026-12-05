@@ -19,7 +19,6 @@ Create a production build with `npm run build`, or preview it locally with `npm 
 - Project screenshots are stored in `public/projects`; replace them only with authentic captures of the systems.
 - Update social profile URLs in the `socialProfiles` list in `src/App.jsx`; Instagram stays marked as coming soon until its URL is added.
 - Edit the `certifications` list in `src/App.jsx` and add or replace certificate PDFs in `public/certificates`.
-- Add the updated CV PDF under `public` and enable the Download CV action in `src/App.jsx` when the final file is available.
 - Adjust colors, typography, and layout in `src/styles.css`.
 - Update the page title and description in `index.html`.
 
